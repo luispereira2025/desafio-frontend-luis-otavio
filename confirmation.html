@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Confirmação — Luis Otavio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Confirme seus dados</h1>
+      <p>Se estiver tudo certo, confirme para salvar.</p>
+    </header>
+
+    <section class="card">
+      <div id="preview"></div>
+    </section>
+
+    <div class="actions">
+      <button id="btnConfirm" class="btn">Confirmar e salvar</button>
+      <button id="btnEdit" class="btn outline">Não confirmar — editar</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const raw = sessionStorage.getItem('pendingSubmission');
+    if(!raw){ window.location.href = 'form.html'; }
+    const data = JSON.parse(raw);
+    const preview = document.getElementById('preview');
+    preview.innerHTML = `
+      <p><strong>Nome:</strong> ${escapeHtml(data.nome)} ${escapeHtml(data.sobrenome)}</p>
+      <p><strong>E-mail:</strong> ${escapeHtml(data.email)}</p>
+      <p><strong>Idade:</strong> ${escapeHtml(String(data.idade))}</p>
+    `;
+
+    document.getElementById('btnEdit').onclick = () => {
+      sessionStorage.setItem('editSubmission', JSON.stringify(data));
+      window.location.href = 'form.html';
+    };
+
+    document.getElementById('btnConfirm').onclick = () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      sessionStorage.clear();
+      setTimeout(() => window.location.href = 'index.html', 300);
+    };
+  </script>
+</body>
+</html>

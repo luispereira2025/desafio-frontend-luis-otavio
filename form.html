@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Formulário — Luis Otavio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Formulário de cadastro</h1>
+      <p>Preencha os campos e envie para conferir.</p>
+    </header>
+
+    <form id="mainForm" novalidate>
+      <label>Nome
+        <input id="nome" type="text" required minlength="3" maxlength="50">
+        <small class="error" id="err-nome"></small>
+      </label>
+
+      <label>Sobrenome
+        <input id="sobrenome" type="text" required minlength="3" maxlength="50">
+        <small class="error" id="err-sobrenome"></small>
+      </label>
+
+      <label>E-mail
+        <input id="email" type="email" required>
+        <small class="error" id="err-email"></small>
+      </label>
+
+      <label>Idade
+        <input id="idade" type="number" required min="1" max="119">
+        <small class="error" id="err-idade"></small>
+      </label>
+
+      <div class="actions">
+        <button class="btn" type="submit">Enviar</button>
+        <a class="link-muted" href="index.html">Voltar</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('mainForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const data = collectAndValidateForm();
+      if(!data) return;
+      sessionStorage.setItem('pendingSubmission', JSON.stringify(data));
+      window.location.href = 'confirmation.html';
+    });
+  </script>
+</body>
+</html>

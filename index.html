@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Início — Luis Otavio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Olá — Luis Otavio</h1>
+      <p>Bem-vindo ao site de teste. Use o botão abaixo para acessar o formulário.</p>
+    </header>
+
+    <section class="card">
+      <h2>Último envio</h2>
+      <div id="lastSubmission">Nenhum envio ainda.</div>
+    </section>
+
+    <nav class="actions">
+      <a class="btn" href="form.html">Ir para o formulário</a>
+    </nav>
+
+    <footer class="muted">Desenvolvimento Front-end II — Entrega do desafio</footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    async function loadLastSubmission(){
+      try{
+        const res = await fetch('data.json', {cache:'no-store'});
+        if(!res.ok) return;
+        const data = await res.json();
+        if(Object.keys(data).length === 0){
+          document.getElementById('lastSubmission').textContent = 'Nenhum envio ainda.';
+          return;
+        }
+        document.getElementById('lastSubmission').innerHTML = `
+          <strong>Nome:</strong> ${escapeHtml(data.nome || '')} ${escapeHtml(data.sobrenome || '')}<br>
+          <strong>E-mail:</strong> ${escapeHtml(data.email || '')}<br>
+          <strong>Idade:</strong> ${escapeHtml(String(data.idade || ''))}
+        `;
+      }catch(e){
+        document.getElementById('lastSubmission').textContent = 'Nenhum envio (data.json não encontrado no mesmo diretório).';
+      }
+    }
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&apos;'}[c])); }
+    loadLastSubmission();
+  </script>
+</body>
+</html>
